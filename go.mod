@@ -1,3 +1,3 @@
-module github.com/atomicptr/bits
+module atomicptr.dev/bits
 
 go 1.26.1

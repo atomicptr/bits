@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/atomicptr/bits"
+	"atomicptr.dev/bits"
 )
 
 func setupTestStorage(t *testing.T) func() {

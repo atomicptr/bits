@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/atomicptr/bits"
+	"atomicptr.dev/bits"
 )
 
 // LogOnCloseErrorFunc is the function called when a deferred Close returns an error.

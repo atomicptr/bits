@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/atomicptr/bits"
+	"atomicptr.dev/bits"
 )
 
 func persist[T any](path string, data T) error {
