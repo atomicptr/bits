@@ -4,6 +4,12 @@ import (
 	"os"
 )
 
+// DirPerm is a sensible default where only the owner has access to the directory.
+const DirPerm = 0700
+
+// FilePerm is a sensible default where only the owner has access to the file.
+const FilePerm = 0600
+
 // PathExists checks if the path exists, permission errors are treated as false
 func PathExists(path string) bool {
 	_, err := os.Stat(path)
