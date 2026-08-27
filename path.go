@@ -24,3 +24,8 @@ func PathIsDir(path string) bool {
 	}
 	return info.IsDir()
 }
+
+// Mkdir makes a new directory with 0700 permissions recursively
+func Mkdir(path string) error {
+	return os.MkdirAll(path, DirPerm)
+}
