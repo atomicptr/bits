@@ -11,7 +11,7 @@ import (
 	"atomicptr.dev/bits"
 )
 
-// LogOnCloseErrorFunc is the function called when a deferred Close returns an error.
+// LogOnCloseErrorFunc closes a file and logs any error returned by Close.
 var LogOnCloseErrorFunc = bits.LogOnCloseError
 
 var storagePath = ""

@@ -3,6 +3,7 @@ package storage
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -316,5 +317,34 @@ func TestItemPathDifferentKeysProduceDifferentPaths(t *testing.T) {
 
 	if p1 == p2 {
 		t.Error("different keys produced the same path (hash collision)")
+	}
+}
+
+func TestSetTruncatesPreviousValue(t *testing.T) {
+	cleanup := setupTestStorage(t)
+	defer cleanup()
+
+	for _, kv := range [][2]string{
+		{"key", strings.Repeat("long value ", 100)},
+		{"key", "short"},
+		{"fresh", "short"},
+	} {
+		if err := Set(kv[0], kv[1]); err != nil {
+			t.Fatalf("Set(%q): %v", kv[0], err)
+		}
+	}
+
+	overwritten, err := os.Stat(itemPath("key"))
+	if err != nil {
+		t.Fatalf("Stat: %v", err)
+	}
+
+	fresh, err := os.Stat(itemPath("fresh"))
+	if err != nil {
+		t.Fatalf("Stat: %v", err)
+	}
+
+	if overwritten.Size() != fresh.Size() {
+		t.Errorf("overwritten file is %d bytes, want %d", overwritten.Size(), fresh.Size())
 	}
 }
